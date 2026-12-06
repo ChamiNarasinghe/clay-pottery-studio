@@ -5,6 +5,7 @@ import { usePotteryStore } from '../store/use-pottery-store'
 import { PotteryMesh } from './PotteryMesh'
 import { PotteryWheel } from './PotteryWheel'
 import { StudioLighting } from './StudioLighting'
+import { ExportBridge } from './ExportBridge'
 
 export default function PotteryScene() {
   const autoRotate = usePotteryStore((state) => state.autoRotate)
@@ -57,6 +58,8 @@ export default function PotteryScene() {
         autoRotate={autoRotate}
         autoRotateSpeed={1.2}
       />
+
+      <ExportBridge />
     </Canvas>
   )
 }
