@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { ContactShadows, OrbitControls } from '@react-three/drei'
 
 import { usePotteryStore } from '../store/use-pottery-store'
 import { PotteryMesh } from './PotteryMesh'
@@ -11,17 +11,16 @@ export default function PotteryScene() {
 
   return (
     <Canvas
-      shadows
       dpr={[1, 1.5]}
       camera={{
-        position: [5, 3.8, 7],
-        fov: 38,
+        position: [5.5, 4.5, 8],
+        fov: 35,
         near: 0.1,
         far: 100,
       }}
       gl={{
         antialias: true,
-        alpha: false,
+        alpha: true,
       }}
       fallback={
         <div className="flex h-full items-center justify-center p-6 text-center text-sm">
@@ -29,32 +28,34 @@ export default function PotteryScene() {
         </div>
       }
     >
-      <color attach="background" args={['#E5DBCD']} />
-
       <StudioLighting />
 
       <PotteryMesh />
 
       <PotteryWheel />
 
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.4, 0]} receiveShadow>
-        <planeGeometry args={[200, 200]} />
-
-        <meshStandardMaterial color="#E5DBCD" roughness={1} />
-      </mesh>
+      <ContactShadows
+        position={[0, -0.255, 0]}
+        opacity={0.35}
+        scale={9}
+        blur={3}
+        far={4.5}
+        resolution={256}
+        color="#69513E"
+      />
 
       <OrbitControls
         makeDefault
-        target={[0, 1.2, 0]}
+        target={[0, 1.35, 0]}
         enablePan={false}
         enableDamping
         dampingFactor={0.08}
-        minDistance={4}
-        maxDistance={14}
-        minPolarAngle={0.2}
-        maxPolarAngle={Math.PI / 2 - 0.03}
+        minDistance={5}
+        maxDistance={15}
+        minPolarAngle={0.25}
+        maxPolarAngle={Math.PI / 2 - 0.08}
         autoRotate={autoRotate}
-        autoRotateSpeed={1.5}
+        autoRotateSpeed={1.2}
       />
     </Canvas>
   )
