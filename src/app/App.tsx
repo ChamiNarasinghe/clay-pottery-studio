@@ -1,19 +1,32 @@
+import { StudioHeader } from '@/components/layout/StudioHeader'
+import { StudioFooter } from '@/components/layout/StudioFooter'
+
+import { ShapeLibrary } from '@/features/pottery/components/ShapeLibrary'
+import { StudioViewport } from '@/features/pottery/components/StudioViewport'
+import { CustomizationPanel } from '@/features/pottery/components/CustomizationPanel'
+
 export default function App() {
   return (
-    <main className="bg-background flex min-h-dvh items-center justify-center px-6">
-      <div className="text-center">
-        <p className="text-muted mb-5 text-xs tracking-[0.3em] uppercase">The pottery studio</p>
+    <div className="bg-background flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
+      <a
+        href="#studio"
+        className="bg-surface sr-only z-50 rounded-lg p-3 focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+      >
+        Skip to studio
+      </a>
 
-        <h1 className="font-display text-charcoal text-7xl font-medium tracking-[0.15em] sm:text-9xl">
-          CLAY
-        </h1>
+      <StudioHeader />
 
-        <p className="font-display text-primary mt-4 text-2xl italic">Shape something beautiful.</p>
+      <main
+        id="studio"
+        className="mx-auto grid w-full max-w-[1800px] flex-1 grid-cols-1 gap-4 p-4 lg:min-h-0 lg:grid-cols-[220px_minmax(0,1fr)_280px] lg:grid-rows-[minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_300px] xl:p-6"
+      >
+        <ShapeLibrary />
+        <StudioViewport />
+        <CustomizationPanel />
+      </main>
 
-        <div className="bg-sand mx-auto my-8 h-px w-16" />
-
-        <p className="text-muted text-sm">An interactive digital ceramics experience.</p>
-      </div>
-    </main>
+      <StudioFooter />
+    </div>
   )
 }
