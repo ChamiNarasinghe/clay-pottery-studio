@@ -1,16 +1,16 @@
 export function PotteryWheel() {
   return (
     <group>
-      <mesh position={[0, -0.12, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[2, 2, 0.24, 96]} />
+      <mesh position={[0, -0.095, 0]} receiveShadow>
+        <cylinderGeometry args={[2, 2.03, 0.19, 96]} />
 
-        <meshStandardMaterial color="#C8B7A2" roughness={0.85} />
+        <meshStandardMaterial color="#D6C7B4" roughness={0.92} metalness={0} />
       </mesh>
 
-      <mesh position={[0, -0.31, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[1.65, 1.75, 0.14, 96]} />
+      <mesh position={[0, -0.22, 0]} receiveShadow>
+        <cylinderGeometry args={[1.85, 1.85, 0.06, 96]} />
 
-        <meshStandardMaterial color="#A9957E" roughness={0.9} />
+        <meshStandardMaterial color="#BDAA94" roughness={0.95} metalness={0} />
       </mesh>
     </group>
   )

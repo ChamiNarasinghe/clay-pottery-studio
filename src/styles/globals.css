@@ -150,3 +150,42 @@ button:disabled {
   border-radius: 999px;
   background: var(--color-sand);
 }
+
+/* ========================================
+   Studio visual refinement
+   ======================================== */
+
+.studio-viewport {
+  background: radial-gradient(ellipse at 50% 38%, #f2eadf 0%, #e8dece 45%, #dcd0be 100%);
+}
+
+/* Subtle scrollbars */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cdbda8 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cdbda8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b49d84;
+}
+
+.studio-viewport canvas {
+  display: block;
+  outline: none;
+  touch-action: none;
+}

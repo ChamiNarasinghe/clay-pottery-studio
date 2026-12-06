@@ -2,21 +2,24 @@ import { usePotteryStore } from '../store/use-pottery-store'
 
 const lightingPresets = {
   studio: {
-    ambient: 0.65,
-    key: 2.8,
-    fill: 0.8,
+    ambient: 0.7,
+    key: 2.4,
+    fill: 1.1,
+    rim: 0.8,
     color: '#FFF4E5',
   },
   warm: {
-    ambient: 0.45,
-    key: 3.2,
-    fill: 0.5,
+    ambient: 0.6,
+    key: 2.8,
+    fill: 0.8,
+    rim: 0.6,
     color: '#FFD1A0',
   },
   soft: {
-    ambient: 1.1,
-    key: 1.5,
-    fill: 1.2,
+    ambient: 1.0,
+    key: 1.6,
+    fill: 1.4,
+    rim: 0.7,
     color: '#FFF9F0',
   },
 }
@@ -30,23 +33,13 @@ export function StudioLighting() {
     <>
       <ambientLight intensity={preset.ambient} />
 
-      <hemisphereLight args={['#FFF8EE', '#A58C76', 0.5]} />
+      <hemisphereLight args={['#FFF8EE', '#B5A18A', 0.6]} />
 
-      <directionalLight
-        position={[4, 7, 5]}
-        intensity={preset.key}
-        color={preset.color}
-        castShadow
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
-        shadow-camera-left={-5}
-        shadow-camera-right={5}
-        shadow-camera-top={5}
-        shadow-camera-bottom={-5}
-        shadow-normalBias={0.025}
-      />
+      <directionalLight position={[4, 7, 5]} intensity={preset.key} color={preset.color} />
 
-      <directionalLight position={[-4, 3, -3]} intensity={preset.fill} color="#FFFFFF" />
+      <directionalLight position={[-5, 3, 4]} intensity={preset.fill} color="#FFF9F2" />
+
+      <directionalLight position={[0, 5, -5]} intensity={preset.rim} color="#FFFFFF" />
     </>
   )
 }
