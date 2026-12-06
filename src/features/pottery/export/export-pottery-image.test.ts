@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { canvasToPng, createStudioImage } from './export-pottery-image'
+import { canvasToPng, createStudioImage, downloadPng } from './export-pottery-image'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -81,5 +81,83 @@ describe('canvasToPng', () => {
     })
 
     await expect(canvasToPng(canvas)).rejects.toThrow('Unable to generate the PNG image.')
+  })
+})
+
+describe('downloadPng', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  it('downloads a PNG using the supplied filename', () => {
+    vi.useFakeTimers()
+
+    const blob = new Blob(['image'], {
+      type: 'image/png',
+    })
+
+    const createObjectURL = vi.fn(() => 'blob:clay-export')
+    const revokeObjectURL = vi.fn()
+
+    vi.stubGlobal(
+      'URL',
+      Object.assign(class extends URL {}, {
+        createObjectURL,
+        revokeObjectURL,
+      }),
+    )
+
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      expect(this.download).toBe('clay-vase-charcoal-matte.png')
+      expect(this.href).toBe('blob:clay-export')
+      expect(this.isConnected).toBe(true)
+    })
+
+    downloadPng(blob, 'clay-vase-charcoal-matte.png')
+
+    expect(createObjectURL).toHaveBeenCalledWith(blob)
+    expect(click).toHaveBeenCalledOnce()
+
+    expect(document.querySelector('a[download="clay-vase-charcoal-matte.png"]')).toBeNull()
+
+    expect(revokeObjectURL).not.toHaveBeenCalled()
+
+    vi.advanceTimersByTime(1000)
+
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:clay-export')
+  })
+
+  it('cleans up the download link when clicking fails', () => {
+    vi.useFakeTimers()
+
+    const createObjectURL = vi.fn(() => 'blob:failed-export')
+    const revokeObjectURL = vi.fn()
+
+    vi.stubGlobal(
+      'URL',
+      Object.assign(class extends URL {}, {
+        createObjectURL,
+        revokeObjectURL,
+      }),
+    )
+
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {
+      throw new Error('Download failed')
+    })
+
+    const blob = new Blob(['image'], {
+      type: 'image/png',
+    })
+
+    expect(() => downloadPng(blob, 'failed.png')).toThrow('Download failed')
+
+    expect(document.querySelector('a[download="failed.png"]')).toBeNull()
+
+    vi.advanceTimersByTime(1000)
+
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:failed-export')
   })
 })

@@ -28,10 +28,15 @@ export function CustomizationPanel() {
   const setLighting = usePotteryStore((state) => state.setLighting)
 
   return (
-    <aside className="studio-panel border-border bg-surface rounded-2xl border p-5">
+    <aside
+      aria-labelledby="customization-title"
+      className="studio-panel border-border bg-surface min-w-0 rounded-2xl border p-5"
+    >
       <p className="text-muted text-[10px] tracking-[0.2em] uppercase">02 — Refine</p>
 
-      <h2 className="font-display mt-2 text-3xl font-semibold">Customize</h2>
+      <h2 id="customization-title" className="font-display mt-2 text-3xl font-semibold">
+        Customize
+      </h2>
 
       <p className="text-muted mt-2 text-xs">Give your creation its own character.</p>
 
@@ -55,7 +60,7 @@ export function CustomizationPanel() {
       <section className="border-border mt-6 border-t pt-5">
         <h3 className="mb-4 text-xs font-semibold tracking-widest uppercase">Clay colour</h3>
 
-        <div className="grid grid-cols-4 gap-3">
+        <div role="group" aria-label="Clay colour" className="grid max-w-[320px] grid-cols-4 gap-3">
           {ceramicColors.map((color) => (
             <button
               key={color.value}
@@ -66,12 +71,16 @@ export function CustomizationPanel() {
               onClick={() => setColor(color.value)}
               style={{ backgroundColor: color.value }}
               className={cn(
-                'border-border flex aspect-square w-full items-center justify-center rounded-full border transition-transform hover:scale-105',
+                'border-border flex aspect-square w-full max-w-16 items-center justify-center justify-self-center rounded-full border transition-transform hover:scale-105 motion-reduce:transform-none',
                 design.color === color.value && 'ring-primary ring-2 ring-offset-2',
               )}
             >
               {design.color === color.value && (
-                <Check size={16} className="text-white drop-shadow-[0_1px_2px_#302b26]" />
+                <Check
+                  size={16}
+                  aria-hidden="true"
+                  className="text-white drop-shadow-[0_1px_2px_#302b26]"
+                />
               )}
             </button>
           ))}
