@@ -19,10 +19,13 @@ export default function App() {
 
       <main
         id="studio"
-        className="mx-auto grid w-full max-w-[1800px] flex-1 grid-cols-1 gap-4 p-4 lg:min-h-0 lg:grid-cols-[220px_minmax(0,1fr)_280px] lg:grid-rows-[minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_300px] xl:p-6"
+        tabIndex={-1}
+        className="mx-auto grid w-full max-w-[1800px] min-w-0 flex-1 grid-cols-[minmax(0,1fr)] gap-3 p-3 sm:gap-4 sm:p-4 lg:min-h-0 lg:grid-cols-[220px_minmax(0,1fr)_280px] lg:grid-rows-[minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_300px] xl:p-6"
       >
         <ShapeLibrary />
+
         <StudioViewport />
+
         <CustomizationPanel />
       </main>
 

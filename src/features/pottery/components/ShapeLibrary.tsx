@@ -5,44 +5,53 @@ import { cn } from '@/lib/cn'
 
 export function ShapeLibrary() {
   const selectedShape = usePotteryStore((state) => state.design.shape)
+
   const setShape = usePotteryStore((state) => state.setShape)
 
   return (
-    <aside className="studio-panel border-border bg-surface rounded-2xl border p-5">
+    <aside
+      aria-labelledby="shape-library-title"
+      className="studio-panel border-border bg-surface min-w-0 rounded-2xl border p-4 lg:p-5"
+    >
       <p className="text-muted text-[10px] tracking-[0.2em] uppercase">01 — Select</p>
 
-      <h2 className="font-display mt-2 text-3xl font-semibold">Shape library</h2>
+      <h2 id="shape-library-title" className="font-display mt-2 text-2xl font-semibold lg:text-3xl">
+        Shape library
+      </h2>
 
-      <p className="text-muted mt-2 text-xs leading-relaxed">Every creation begins with a form.</p>
+      <p className="text-muted mt-2 hidden text-xs leading-relaxed lg:block">
+        Every creation begins with a form.
+      </p>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-1">
+      <div className="mt-4 flex gap-2 overflow-x-auto p-1 sm:grid sm:grid-cols-5 lg:mt-6 lg:grid-cols-1 lg:gap-3 lg:overflow-visible lg:p-0">
         {shapePresets.map((preset) => (
           <button
             key={preset.id}
             type="button"
             aria-pressed={selectedShape === preset.id}
+            aria-label={preset.name}
             onClick={() => setShape(preset.id)}
             className={cn(
-              'flex flex-col items-center gap-3 rounded-xl border p-3 text-left transition-colors lg:flex-row',
+              'flex min-w-[76px] shrink-0 flex-col items-center justify-center gap-2 rounded-xl border p-2 text-center transition-colors sm:min-w-0 lg:flex-row lg:justify-start lg:gap-3 lg:p-3 lg:text-left',
               selectedShape === preset.id
                 ? 'border-primary bg-sand/30'
                 : 'border-border hover:bg-ivory',
             )}
           >
-            <div className="bg-ivory flex h-12 w-12 shrink-0 items-center justify-center rounded-lg">
-              <ShapeIcon shape={preset.id} className="text-terracotta h-8 w-8" />
+            <div className="bg-ivory flex h-10 w-10 shrink-0 items-center justify-center rounded-lg lg:h-12 lg:w-12">
+              <ShapeIcon shape={preset.id} className="text-terracotta h-7 w-7 lg:h-8 lg:w-8" />
             </div>
 
             <div>
-              <p className="text-sm font-medium">{preset.name}</p>
+              <p className="text-xs font-medium lg:text-sm">{preset.name}</p>
 
-              <p className="text-muted mt-1 text-[10px]">{preset.description}</p>
+              <p className="text-muted mt-1 hidden text-[10px] lg:block">{preset.description}</p>
             </div>
           </button>
         ))}
       </div>
 
-      <div className="border-border mt-6 border-t pt-5">
+      <div className="border-border mt-6 hidden border-t pt-5 lg:block">
         <p className="font-display text-muted text-lg italic">Made by you, inspired by nature.</p>
       </div>
     </aside>

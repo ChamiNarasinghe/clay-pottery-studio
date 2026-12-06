@@ -13,7 +13,7 @@
   --color-surface-muted: #e8dfd2;
   --color-border: #ded4c7;
   --color-foreground: #302b26;
-  --color-muted: #75685d;
+  --color-muted: #65594f;
   --color-primary: #a66b50;
   --color-primary-hover: #87543d;
 
@@ -64,8 +64,8 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 4px;
+  outline: 2px solid var(--color-terracotta-dark);
+  outline-offset: 3px;
 }
 
 ::selection {
@@ -88,6 +88,7 @@ button:disabled {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
@@ -97,25 +98,42 @@ button:disabled {
 
 .clay-range {
   appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.clay-range::-webkit-slider-runnable-track {
   height: 5px;
   border-radius: 999px;
-  background: var(--color-sand);
-  cursor: pointer;
+  background: #9c8873;
 }
 
 .clay-range::-webkit-slider-thumb {
   appearance: none;
-  width: 15px;
-  height: 15px;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
   border: 2px solid var(--color-surface);
   border-radius: 50%;
   background: var(--color-terracotta);
   box-shadow: 0 0 0 1px var(--color-terracotta);
 }
 
+.clay-range::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: #9c8873;
+}
+
 .clay-range::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
   border: 2px solid var(--color-surface);
   border-radius: 50%;
   background: var(--color-terracotta);
@@ -123,7 +141,24 @@ button:disabled {
 }
 
 .clay-range:focus-visible {
-  outline-offset: 6px;
+  outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .clay-range {
+    height: 44px;
+  }
+
+  .clay-range::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    margin-top: -8.5px;
+  }
+
+  .clay-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
 }
 
 /* Desktop studio layout */
@@ -188,4 +223,20 @@ button:disabled {
   display: block;
   outline: none;
   touch-action: none;
+}
+
+/* Input-specific studio instructions */
+
+.studio-touch-hint {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .studio-mouse-hint {
+    display: none;
+  }
+
+  .studio-touch-hint {
+    display: flex;
+  }
 }
