@@ -92,3 +92,61 @@ button:disabled {
     scroll-behavior: auto !important;
   }
 }
+
+/* Pottery customization controls */
+
+.clay-range {
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-sand);
+  cursor: pointer;
+}
+
+.clay-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-terracotta);
+  box-shadow: 0 0 0 1px var(--color-terracotta);
+}
+
+.clay-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-terracotta);
+  box-shadow: 0 0 0 1px var(--color-terracotta);
+}
+
+.clay-range:focus-visible {
+  outline-offset: 6px;
+}
+
+/* Desktop studio layout */
+
+@media (min-width: 1024px) {
+  .studio-panel {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-sand) transparent;
+  }
+}
+
+.studio-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.studio-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-panel::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--color-sand);
+}
